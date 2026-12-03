@@ -1,3 +1,5 @@
+import type { Method } from 'got'
+
 interface GetUrlOptions {
   method: string
   url: string
@@ -8,6 +10,6 @@ export const getUrl = async ({
   url,
 }: GetUrlOptions): Promise<string> => {
   const { default: got } = await import('got')
-  const json = await got({ method: method as any, url })
+  const json = await got({ method: method as Method, url })
   return json.url
 }

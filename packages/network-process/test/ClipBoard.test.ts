@@ -21,10 +21,8 @@ afterEach(() => {
 })
 
 test('readFiles - gnome - copied files', async () => {
-  // @ts-ignore
-  Desktop.getDesktop.mockImplementation(() => 'gnome')
-  // @ts-ignore
-  Exec.exec.mockImplementation(() => {
+  jest.mocked(Desktop.getDesktop).mockImplementation(() => 'gnome')
+  jest.mocked(Exec.exec).mockImplementation(async () => {
     return {
       stderr: '',
       stdout: `copy
@@ -40,23 +38,18 @@ file:///test/my-folder`,
 })
 
 test('readFiles - gnome - target not available', async () => {
-  // @ts-ignore
-  Desktop.getDesktop.mockImplementation(() => 'gnome')
-  // @ts-ignore
-  Exec.exec.mockImplementation(() => {
-    const error = new Error('command failed with exit code 1')
-    // @ts-ignore
-    error.stderr = 'Error: target x-special/gnome-copied-files not available'
-    throw error
+  jest.mocked(Desktop.getDesktop).mockImplementation(() => 'gnome')
+  jest.mocked(Exec.exec).mockImplementation(() => {
+    throw Object.assign(new Error('command failed with exit code 1'), {
+      stderr: 'Error: target x-special/gnome-copied-files not available',
+    })
   })
   expect(await ClipBoard.readFiles()).toBeUndefined()
 })
 
 test('writeFiles - gnome - copied files', async () => {
-  // @ts-ignore
-  Desktop.getDesktop.mockImplementation(() => 'gnome')
-  // @ts-ignore
-  Exec.exec.mockImplementation(async () => {
+  jest.mocked(Desktop.getDesktop).mockImplementation(() => 'gnome')
+  jest.mocked(Exec.exec).mockImplementation(async () => {
     return { stderr: '', stdout: '' }
   })
   await ClipBoard.writeFiles('copy', ['/test/my-folder'])
@@ -89,10 +82,8 @@ file:///test/my-folder`,
 })
 
 test('writeFiles - unsupported desktop', async () => {
-  // @ts-ignore
-  Desktop.getDesktop.mockImplementation(() => 'test-desktop')
-  // @ts-ignore
-  Exec.exec.mockImplementation(async () => {
+  jest.mocked(Desktop.getDesktop).mockImplementation(() => 'test-desktop')
+  jest.mocked(Exec.exec).mockImplementation(async () => {
     return { stderr: '', stdout: '' }
   })
   const consoleSpy = jest.spyOn(console, 'info').mockImplementation(() => {})

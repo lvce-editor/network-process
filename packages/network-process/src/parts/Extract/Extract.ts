@@ -16,7 +16,7 @@ export const extractTarBr = async (
       createBrotliDecompress(),
       tar.extract(outDir),
     )
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw new VError(error, `Failed to extract ${inFile}`)
   }
 }
@@ -42,7 +42,7 @@ export const extractTarGz = async ({
         strip,
       }),
     )
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw new VError(error, `Failed to extract ${inFile}`)
   }
 }

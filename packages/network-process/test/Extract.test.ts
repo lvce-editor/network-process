@@ -1,25 +1,33 @@
 import { afterEach, expect, jest, test } from '@jest/globals'
 
+const mockMkdir = jest.fn<(...args: readonly unknown[]) => unknown>(() => {
+  throw new Error('not implemented')
+})
+
+const mockCreateReadStream = jest.fn<(...args: readonly unknown[]) => unknown>(
+  () => {
+    throw new Error('not implemented')
+  },
+)
+
+const mockExtract = jest.fn<(...args: readonly unknown[]) => unknown>(() => {
+  throw new Error('not implemented')
+})
+
 afterEach(() => {
   jest.resetAllMocks()
 })
 
 jest.unstable_mockModule('node:fs', () => ({
-  createReadStream: jest.fn(() => {
-    throw new Error('not implemented')
-  }),
+  createReadStream: mockCreateReadStream,
 }))
 jest.unstable_mockModule('node:fs/promises', () => ({
-  mkdir: jest.fn(() => {
-    throw new Error('not implemented')
-  }),
+  mkdir: mockMkdir,
 }))
 
 jest.unstable_mockModule('tar-fs', () => ({
   default: {
-    extract: jest.fn(() => {
-      throw new Error('not implemented')
-    }),
+    extract: mockExtract,
   },
 }))
 
@@ -38,15 +46,10 @@ jest.unstable_mockModule('node:stream/promises', () => ({
 }))
 
 const Extract = await import('../src/parts/Extract/Extract.ts')
-const fsPromises = await import('node:fs/promises')
-const fs = await import('node:fs')
-const { default: tar } = await import('tar-fs')
 
 test('extract - error - EISDIR', async () => {
-  // @ts-ignore
-  fsPromises.mkdir.mockImplementation(() => {})
-  // @ts-ignore
-  fs.createReadStream.mockImplementation((path) => {
+  mockMkdir.mockImplementation(() => {})
+  mockCreateReadStream.mockImplementation((path) => {
     throw new Error(`EISDIR: illegal operation on a directory, read`)
   })
   await expect(
@@ -59,19 +62,16 @@ test('extract - error - EISDIR', async () => {
 })
 
 test('extract', async () => {
-  // @ts-ignore
-  fsPromises.mkdir.mockImplementation(() => {})
-  // @ts-ignore
-  fs.createReadStream.mockImplementation((path) => {})
-  // @ts-ignore
-  tar.extract.mockImplementation(() => {})
+  mockMkdir.mockImplementation(() => {})
+  mockCreateReadStream.mockImplementation((path) => {})
+  mockExtract.mockImplementation(() => {})
   await Extract.extractTarBr('/test/file', '/test/folder')
-  expect(fsPromises.mkdir).toHaveBeenCalledTimes(1)
-  expect(fsPromises.mkdir).toHaveBeenCalledWith('/test/folder', {
+  expect(mockMkdir).toHaveBeenCalledTimes(1)
+  expect(mockMkdir).toHaveBeenCalledWith('/test/folder', {
     recursive: true,
   })
-  expect(fs.createReadStream).toHaveBeenCalledTimes(1)
-  expect(fs.createReadStream).toHaveBeenCalledWith('/test/file')
-  expect(tar.extract).toHaveBeenCalledTimes(1)
-  expect(tar.extract).toHaveBeenCalledWith('/test/folder')
+  expect(mockCreateReadStream).toHaveBeenCalledTimes(1)
+  expect(mockCreateReadStream).toHaveBeenCalledWith('/test/file')
+  expect(mockExtract).toHaveBeenCalledTimes(1)
+  expect(mockExtract).toHaveBeenCalledWith('/test/folder')
 })

@@ -10,7 +10,7 @@ import * as SymLink from '../SymLink/SymLink.ts'
 import * as TmpFile from '../TmpFile/TmpFile.ts'
 import * as TrashNode from '../TrashNode/TrashNode.ts'
 
-export const commandMap: Record<string, (...args: any[]) => any> = {
+export const commandMap = {
   'ClipBoard.readFiles': ClipBoard.readFiles,
   'ClipBoard.writeFiles': ClipBoard.writeFiles,
   'Download.download': Download.download,

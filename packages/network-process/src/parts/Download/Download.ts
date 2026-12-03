@@ -9,7 +9,7 @@ export const download = async (url: string, outFile: string): Promise<void> => {
   try {
     await mkdir(Path.dirname(outFile), { recursive: true })
     await pipeline(got.stream(url), createWriteStream(outFile))
-  } catch (error: any) {
+  } catch (error: unknown) {
     try {
       await rm(outFile)
     } catch {

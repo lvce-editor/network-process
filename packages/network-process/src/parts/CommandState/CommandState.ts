@@ -1,4 +1,4 @@
-type CommandFunction = (...args: any[]) => any
+type CommandFunction = (...args: readonly unknown[]) => Promise<unknown>
 
 interface CommandState {
   commands: Record<string, CommandFunction>
@@ -13,10 +13,10 @@ export const registerCommand = (key: string, fn: CommandFunction): void => {
 }
 
 export const registerCommands = (
-  commandMap: Record<string, CommandFunction>,
+  commandMap: Record<string, (...args: never[]) => Promise<unknown>>,
 ): void => {
   for (const [key, value] of Object.entries(commandMap)) {
-    registerCommand(key, value)
+    registerCommand(key, value as CommandFunction)
   }
 }
 

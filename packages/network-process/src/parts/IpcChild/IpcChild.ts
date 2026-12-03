@@ -1,15 +1,26 @@
 import * as IpcChildModule from '../IpcChildModule/IpcChildModule.ts'
 
-export const listen = async ({ method, ...params }) => {
-  const module = IpcChildModule.getModule(method)
-  // @ts-ignore
+interface ListenOptions {
+  readonly messagePort?: unknown
+  readonly method: number
+}
+
+interface TransportModule {
+  readonly listen: (params: Omit<ListenOptions, 'method'>) => unknown
+  readonly signal?: (transport: unknown) => void
+  readonly wrap: (transport: unknown) => EventTarget
+}
+
+export const listen = async ({
+  method,
+  ...params
+}: ListenOptions): Promise<EventTarget> => {
+  // The installed transport declarations omit the signal hook.
+  const module = IpcChildModule.getModule(method) as unknown as TransportModule
   const rawIpc = await module.listen(params)
-  // @ts-ignore
   if (module.signal) {
-    // @ts-ignore
     module.signal(rawIpc)
   }
-  // @ts-ignore
   const ipc = module.wrap(rawIpc)
   return ipc
 }

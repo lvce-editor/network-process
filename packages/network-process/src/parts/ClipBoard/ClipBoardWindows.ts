@@ -5,7 +5,6 @@ export const readFiles = async (): Promise<{
   type: string
   files: string[]
 }> => {
-  // @ts-ignore
   const clipboardEx = await import('electron-clipboard-ex')
   const filePaths: string[] = clipboardEx.readFilePaths()
   console.log(filePaths)
@@ -18,13 +17,12 @@ export const readFiles = async (): Promise<{
 
 export const writeFiles = async (
   type: string,
-  files: string[],
+  files: readonly string[],
 ): Promise<void> => {
   try {
-    // @ts-ignore
     const clipboardEx = await import('electron-clipboard-ex')
     clipboardEx.writeFilePaths(files)
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw new VError(error, 'Failed to copy files to clipboard')
   }
 }

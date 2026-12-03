@@ -10,7 +10,7 @@ const requiresSocket = (method) => {
   return method === 'ElectronWebContentsView.createWebContentsView'
 }
 
-const logError = (error, prettyError) => {
+const logError = (error: unknown) => {
   console.error(error)
 }
 
@@ -21,7 +21,6 @@ export const handleMessage = (event) => {
     Command.execute,
     Callback.resolve,
     prepare,
-    // @ts-ignore
     logError,
     requiresSocket,
   )

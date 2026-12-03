@@ -23,7 +23,7 @@ export const downloadAndExtractTarGz = async ({
         strip,
       }),
     )
-  } catch (error: any) {
+  } catch (error: unknown) {
     if (error && error instanceof RequestError) {
       throw new VError(`Failed to download ${url}: ${error.message}`)
     }

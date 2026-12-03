@@ -1,28 +1,35 @@
 import { expect, jest, test, afterEach } from '@jest/globals'
-// @ts-ignore
 import { RequestError } from 'got'
+
+const mockMkdir = jest.fn<(...args: readonly unknown[]) => unknown>(() => {
+  throw new Error('not implemented')
+})
+
+const mockCreateWriteStream = jest.fn<(...args: readonly unknown[]) => unknown>(
+  () => {
+    throw new Error('not implemented')
+  },
+)
+
+const mockPipeline = jest.fn<(...args: readonly unknown[]) => unknown>(() => {
+  throw new Error('not implemented')
+})
 
 afterEach(() => {
   jest.resetAllMocks()
 })
 
 jest.unstable_mockModule('node:fs/promises', () => ({
-  mkdir: jest.fn(() => {
-    throw new Error('not implemented')
-  }),
+  mkdir: mockMkdir,
   rm: jest.fn(() => {
     throw new Error('not implemented')
   }),
 }))
 jest.unstable_mockModule('node:fs', () => ({
-  createWriteStream: jest.fn(() => {
-    throw new Error('not implemented')
-  }),
+  createWriteStream: mockCreateWriteStream,
 }))
 jest.unstable_mockModule('node:stream/promises', () => ({
-  pipeline: jest.fn(() => {
-    throw new Error('not implemented')
-  }),
+  pipeline: mockPipeline,
 }))
 jest.unstable_mockModule('got', () => ({
   default: {
@@ -36,13 +43,9 @@ jest.unstable_mockModule('got', () => ({
 }))
 
 const Download = await import('../src/parts/Download/Download.ts')
-const fsPromises = await import('node:fs/promises')
-const fs = await import('node:fs')
-const streamPromises = await import('node:stream/promises')
 
 test('download - error - EISDIR', async () => {
-  // @ts-ignore
-  fsPromises.mkdir.mockImplementation((path) => {
+  mockMkdir.mockImplementation((path) => {
     throw new Error(`EISDIR: illegal operation on a directory, open '${path}'`)
   })
   await expect(
@@ -55,10 +58,10 @@ test('download - error - EISDIR', async () => {
 })
 
 test('download - error - socket hang up', async () => {
-  // @ts-ignore
-  fsPromises.mkdir.mockImplementation((path) => {
-    // @ts-ignore
-    throw new RequestError(`socket hang up`, {}, {})
+  mockMkdir.mockImplementation((path) => {
+    const cause = new Error('socket hang up')
+    const request = {} as ConstructorParameters<typeof RequestError>[2]
+    throw new RequestError(cause.message, cause, request)
   })
   await expect(
     Download.download('https://example/file.txt', '/test/folder'),
@@ -70,13 +73,10 @@ test('download - error - socket hang up', async () => {
 })
 
 test('download', async () => {
-  // @ts-ignore
-  fsPromises.mkdir.mockImplementation(() => {})
-  // @ts-ignore
-  fs.createWriteStream.mockImplementation(() => {})
-  // @ts-ignore
-  streamPromises.pipeline.mockImplementation(() => {})
+  mockMkdir.mockImplementation(() => {})
+  mockCreateWriteStream.mockImplementation(() => {})
+  mockPipeline.mockImplementation(() => {})
   await Download.download('https://example/file.txt', '/test/folder')
-  expect(fsPromises.mkdir).toHaveBeenCalled()
-  expect(streamPromises.pipeline).toHaveBeenCalled()
+  expect(mockMkdir).toHaveBeenCalled()
+  expect(mockPipeline).toHaveBeenCalled()
 })

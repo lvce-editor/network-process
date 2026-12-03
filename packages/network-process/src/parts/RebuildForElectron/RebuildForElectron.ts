@@ -9,7 +9,7 @@ export const rebuild = async (cwd: string): Promise<void> => {
       cwd,
       stdio: 'inherit',
     })
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw new VError(error, `Failed to rebuild native module`)
   }
 }

@@ -20,17 +20,18 @@ const addPrefix = (file: string): string => {
 export const readFiles = async (): Promise<
   { source: string; type: string; files: string[] } | undefined
 > => {
-  let result: any
+  let result: Exec.ExecResult
   try {
     result = await Exec.exec(
       'xclip',
       ['-selection', 'clipboard', '-o', '-t', 'x-special/gnome-copied-files'],
       {},
     )
-  } catch (error: any) {
+  } catch (error: unknown) {
     if (
       error &&
-      // @ts-ignore
+      typeof error === 'object' &&
+      'stderr' in error &&
       error.stderr ===
         'Error: target x-special/gnome-copied-files not available'
     ) {
@@ -49,7 +50,7 @@ export const readFiles = async (): Promise<
 
 export const writeFiles = async (
   type: string,
-  files: string[],
+  files: readonly string[],
 ): Promise<void> => {
   const filesWithPrefix = files.map(addPrefix)
   const gnomeCopiedFilesContent = JoinLines.joinLines([
@@ -80,7 +81,7 @@ export const writeFiles = async (
         input: plainContent,
       },
     )
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw new VError(error, 'Failed to copy files to clipboard')
   }
 }

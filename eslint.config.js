@@ -27,4 +27,32 @@ export default defineConfig([
       'jest/no-restricted-jest-methods': 'off',
     },
   },
+  {
+    // The network process implements IPC adapters for its supported child process transports.
+    files: ['packages/network-process/package.json'],
+    rules: {
+      'virtual-dom/no-restricted-dependencies': [
+        'error',
+        {
+          restrictions: {
+            '@lvce-editor/ipc': '^14.4.0',
+            '@lvce-editor/json-rpc': '^7.0.0',
+          },
+        },
+      ],
+    },
+  },
+  {
+    files: [
+      'packages/network-process/src/parts/Callback/Callback.ts',
+      'packages/network-process/src/parts/IpcChildModule/IpcChildModule.ts',
+      'packages/network-process/src/parts/JsonRpc/JsonRpc.ts',
+    ],
+    rules: {
+      'rpc/no-low-level-rpc-packages': [
+        'error',
+        { allow: ['@lvce-editor/ipc', '@lvce-editor/json-rpc'] },
+      ],
+    },
+  },
 ])

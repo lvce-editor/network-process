@@ -5,11 +5,9 @@ const mockMkdir = jest.fn<(...args: readonly unknown[]) => unknown>(() => {
   throw new Error('not implemented')
 })
 
-const mockCreateWriteStream = jest.fn<(...args: readonly unknown[]) => unknown>(
-  () => {
-    throw new Error('not implemented')
-  },
-)
+const mockCreateWriteStream = jest.fn<(...args: readonly unknown[]) => unknown>(() => {
+  throw new Error('not implemented')
+})
 
 const mockPipeline = jest.fn<(...args: readonly unknown[]) => unknown>(() => {
   throw new Error('not implemented')
@@ -48,12 +46,8 @@ test('download - error - EISDIR', async () => {
   mockMkdir.mockImplementation((path) => {
     throw new Error(`EISDIR: illegal operation on a directory, open '${path}'`)
   })
-  await expect(
-    Download.download('https://example/file.txt', '/test/folder'),
-  ).rejects.toThrow(
-    new Error(
-      `Failed to download "https://example/file.txt": EISDIR: illegal operation on a directory, open '/test'`,
-    ),
+  await expect(Download.download('https://example/file.txt', '/test/folder')).rejects.toThrow(
+    new Error(`Failed to download "https://example/file.txt": EISDIR: illegal operation on a directory, open '/test'`),
   )
 })
 
@@ -63,12 +57,8 @@ test('download - error - socket hang up', async () => {
     const request = {} as ConstructorParameters<typeof RequestError>[2]
     throw new RequestError(cause.message, cause, request)
   })
-  await expect(
-    Download.download('https://example/file.txt', '/test/folder'),
-  ).rejects.toThrow(
-    new Error(
-      `Failed to download "https://example/file.txt": RequestError: socket hang up`,
-    ),
+  await expect(Download.download('https://example/file.txt', '/test/folder')).rejects.toThrow(
+    new Error(`Failed to download "https://example/file.txt": RequestError: socket hang up`),
   )
 })
 

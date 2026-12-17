@@ -5,11 +5,7 @@ interface IpcResponse {
   type: string
 }
 
-export const applyIncomingIpcResponse = async (
-  target: unknown,
-  response: IpcResponse,
-  ipcId: unknown,
-): Promise<void> => {
+export const applyIncomingIpcResponse = async (target: unknown, response: IpcResponse, ipcId: unknown): Promise<void> => {
   switch (response.type) {
     case 'handle':
       HandleIpc.handleIpc(target)

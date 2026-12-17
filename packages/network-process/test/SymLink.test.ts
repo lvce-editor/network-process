@@ -29,18 +29,14 @@ test('createSymLink - error', async () => {
   mockSymlinkDir.mockImplementation(() => {
     throw new TypeError('x is not a function')
   })
-  await expect(SymLink.createSymLink('/test/from', '/test/to')).rejects.toThrow(
-    new TypeError('x is not a function'),
-  )
+  await expect(SymLink.createSymLink('/test/from', '/test/to')).rejects.toThrow(new TypeError('x is not a function'))
 })
 
 test('createSymLink - error - EEXIST', async () => {
   mockSymlinkDir.mockImplementation(async () => {
     throw new NodeError(ErrorCodes.EEXIST)
   })
-  await expect(
-    SymLink.createSymLink('/test/from', '/test/to'),
-  ).rejects.toHaveProperty('code', ErrorCodes.EEXIST)
+  await expect(SymLink.createSymLink('/test/from', '/test/to')).rejects.toHaveProperty('code', ErrorCodes.EEXIST)
 })
 
 test('createSymLink', async () => {

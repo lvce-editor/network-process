@@ -9,10 +9,7 @@ interface ClipboardReadResult {
 
 interface ClipboardAdapter {
   readonly readFiles: () => Promise<ClipboardReadResult | undefined>
-  readonly writeFiles: (
-    type: string,
-    files: readonly string[],
-  ) => Promise<void> | void
+  readonly writeFiles: (type: string, files: readonly string[]) => Promise<void> | void
 }
 
 const getClipboard = async (): Promise<ClipboardAdapter> => {
@@ -32,10 +29,7 @@ export const readFiles = async (): Promise<ClipboardReadResult | undefined> => {
   return clipboard.readFiles()
 }
 
-export const writeFiles = async (
-  type: string,
-  files: readonly string[],
-): Promise<void> => {
+export const writeFiles = async (type: string, files: readonly string[]): Promise<void> => {
   const clipboard = await getClipboard()
   await clipboard.writeFiles(type, files)
 }

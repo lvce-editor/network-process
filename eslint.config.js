@@ -49,10 +49,7 @@ export default defineConfig([
       'packages/network-process/src/parts/JsonRpc/JsonRpc.ts',
     ],
     rules: {
-      'rpc/no-low-level-rpc-packages': [
-        'error',
-        { allow: ['@lvce-editor/ipc', '@lvce-editor/json-rpc'] },
-      ],
+      'rpc/no-low-level-rpc-packages': ['error', { allow: ['@lvce-editor/ipc', '@lvce-editor/json-rpc'] }],
     },
   },
 ])

@@ -14,13 +14,11 @@ export const commandMap = {
   'ClipBoard.readFiles': ClipBoard.readFiles,
   'ClipBoard.writeFiles': ClipBoard.writeFiles,
   'Download.download': Download.download,
-  'Download.downloadAndExtractTarGz':
-    DownloadAndExtract.downloadAndExtractTarGz,
+  'Download.downloadAndExtractTarGz': DownloadAndExtract.downloadAndExtractTarGz,
   'Download.getUrl': GetUrl.getUrl,
   'Extract.extractTarBr': Extract.extractTarBr,
   'Extract.extractTarGz': Extract.extractTarGz,
-  'HandleElectronMessagePort.handleElectronMessagePort':
-    HandleElectronMessagePort.handleElectronMessagePort,
+  'HandleElectronMessagePort.handleElectronMessagePort': HandleElectronMessagePort.handleElectronMessagePort,
   'OpenNativeFolder.openNativeFolder': OpenNativeFolder.openFolder,
   'RebuildNodePty.rebuildNodePty': RebuildNodePty.rebuildNodePty,
   'Symlink.createSymLink': SymLink.createSymLink,

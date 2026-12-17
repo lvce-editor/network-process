@@ -6,11 +6,7 @@ export interface ExecResult {
   stdout: string
 }
 
-export const exec = async (
-  command: string,
-  args: string[],
-  options: Options,
-): Promise<ExecResult> => {
+export const exec = async (command: string, args: string[], options: Options): Promise<ExecResult> => {
   Assert.string(command)
   Assert.array(args)
   Assert.object(options)

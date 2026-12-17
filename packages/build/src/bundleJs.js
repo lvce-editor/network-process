@@ -25,18 +25,7 @@ const options = {
     },
     inlineDynamicImports: true,
   },
-  external: [
-    'electron',
-    'ws',
-    'got',
-    'symlink-dir',
-    'tar-fs',
-    'tmp-promise',
-    'trash',
-    'execa',
-    'open',
-    'electron-clipboard-ex',
-  ],
+  external: ['electron', 'ws', 'got', 'symlink-dir', 'tar-fs', 'tmp-promise', 'trash', 'execa', 'open', 'electron-clipboard-ex'],
   plugins: [
     babel({
       babelHelpers: 'bundled',

@@ -5,9 +5,5 @@ import * as IpcId from '../IpcId/IpcId.ts'
 export const handleElectronMessagePort = async (messagePort, ipcId) => {
   Assert.object(messagePort)
   // TODO use ipcId parameter
-  return HandleIncomingIpc.handleIncomingIpc(
-    IpcId.SharedProcess,
-    messagePort,
-    {},
-  )
+  return HandleIncomingIpc.handleIncomingIpc(IpcId.SharedProcess, messagePort, {})
 }

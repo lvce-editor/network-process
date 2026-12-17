@@ -11,10 +11,7 @@ interface TransportModule {
   readonly wrap: (transport: unknown) => EventTarget
 }
 
-export const listen = async ({
-  method,
-  ...params
-}: ListenOptions): Promise<EventTarget> => {
+export const listen = async ({ method, ...params }: ListenOptions): Promise<EventTarget> => {
   // The installed transport declarations omit the signal hook.
   const module = IpcChildModule.getModule(method) as unknown as TransportModule
   const rawIpc = await module.listen(params)

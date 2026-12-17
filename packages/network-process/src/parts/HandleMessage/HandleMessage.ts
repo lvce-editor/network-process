@@ -15,13 +15,5 @@ const logError = (error: unknown) => {
 }
 
 export const handleMessage = (event) => {
-  return JsonRpc.handleJsonRpcMessage(
-    event.target,
-    event.data,
-    Command.execute,
-    Callback.resolve,
-    prepare,
-    logError,
-    requiresSocket,
-  )
+  return JsonRpc.handleJsonRpcMessage(event.target, event.data, Command.execute, Callback.resolve, prepare, logError, requiresSocket)
 }

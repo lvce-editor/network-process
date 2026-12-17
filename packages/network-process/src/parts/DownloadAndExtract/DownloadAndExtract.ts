@@ -8,11 +8,7 @@ interface DownloadAndExtractOptions {
   url: string
 }
 
-export const downloadAndExtractTarGz = async ({
-  outDir,
-  strip,
-  url,
-}: DownloadAndExtractOptions): Promise<void> => {
+export const downloadAndExtractTarGz = async ({ outDir, strip, url }: DownloadAndExtractOptions): Promise<void> => {
   const { got, RequestError } = await import('got')
   const { default: tar } = await import('tar-fs')
   try {

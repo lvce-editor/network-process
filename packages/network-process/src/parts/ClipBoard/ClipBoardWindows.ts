@@ -15,10 +15,7 @@ export const readFiles = async (): Promise<{
   }
 }
 
-export const writeFiles = async (
-  type: string,
-  files: readonly string[],
-): Promise<void> => {
+export const writeFiles = async (type: string, files: readonly string[]): Promise<void> => {
   try {
     const clipboardEx = await import('electron-clipboard-ex')
     clipboardEx.writeFilePaths(files)

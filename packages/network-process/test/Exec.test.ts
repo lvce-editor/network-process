@@ -2,14 +2,14 @@ import { expect, test } from '@jest/globals'
 import * as Exec from '../src/parts/Exec/Exec.ts'
 
 test('exec - stdout', async () => {
-  expect(await Exec.exec('node', ['-e', "process.stdout.write('a')"], {})).toEqual({
+  expect(await Exec.exec('node', ['-e', "process.stdout.write('a')"], {})).toStrictEqual({
     stderr: '',
     stdout: 'a',
   })
 })
 
 test('exec - stderr', async () => {
-  expect(await Exec.exec('node', ['-e', "process.stderr.write('b')"], {})).toEqual({
+  expect(await Exec.exec('node', ['-e', "process.stderr.write('b')"], {})).toStrictEqual({
     stderr: 'b',
     stdout: '',
   })

@@ -30,7 +30,7 @@ file:///test/my-folder`,
     }
   })
 
-  expect(await ClipBoard.readFiles()).toEqual({
+  expect(await ClipBoard.readFiles()).toStrictEqual({
     files: ['/test/my-folder'],
     source: 'gnomeCopiedFiles',
     type: 'copy',
